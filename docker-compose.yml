@@ -44,6 +44,29 @@ services:
     networks:
       - broker-kafka
 
+  str_producer:
+    image: carliche/str-producer:1.0.0
+    networks: 
+      - broker-kafka
+    depends_on:
+      - kafka
+    ports:
+      - "8000:8040"
+    environment:
+      KAFKA_HOST: kafka:29092
+
+  str_consumer:
+    image: carliche/str-consumer:1.0.0
+    networks: 
+      - broker-kafka
+    depends_on:
+      - kafka
+      - str_producer
+    ports:
+      - "8100:8100"
+    environment:
+      KAFKA_HOST: kafka:29092 
+
 networks:
   broker-kafka:
     driver: bridge
